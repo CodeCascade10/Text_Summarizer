@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Text Summarizer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>📝 Dialogue Summarizer</h1>
+    <p>Paste your dialogue below and generate a summary using T5.</p>
+
+    <form action="/summarize/" method="post">
+        <textarea name="dialogue" placeholder="Enter dialogue here..." required></textarea>
+        <button type="submit">Summarize</button>
+    </form>
+
+    {% if summary %}
+    <div class="result">
+        <h2>Summary</h2>
+        <p>{{ summary }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
